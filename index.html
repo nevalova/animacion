@@ -355,9 +355,129 @@
             60% { transform: translateX(-6px) rotate(-1deg); }
             80% { transform: translateX(6px) rotate(1deg); }
         }
+
+        /* Falling Stars, Sparkles & Bottom Unicorn Parade */
+        #magic-fall-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .magic-drop {
+            position: absolute;
+            top: -12vh;
+            opacity: 0;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 0 8px rgba(255, 133, 193, 0.85));
+            animation-name: magicFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes magicFall {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.92;
+            }
+            50% {
+                transform: translate3d(var(--sway, 22px), 52vh, 0) rotate(160deg) scale(1.05);
+            }
+            88% {
+                opacity: 0.88;
+            }
+            100% {
+                transform: translate3d(calc(var(--sway, 22px) * -0.6), 112vh, 0) rotate(320deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        #unicorn-parade {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 14px;
+            height: 76px;
+            z-index: 66;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .unicorn-runner {
+            position: absolute;
+            bottom: 6px;
+            left: -180px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            will-change: transform;
+            animation: unicornCross 13s linear infinite;
+        }
+
+        .unicorn-trail {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 12px 3px 18px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg,
+                rgba(255, 105, 180, 0) 0%,
+                rgba(255, 133, 193, 0.25) 35%,
+                rgba(216, 112, 255, 0.35) 70%,
+                rgba(255, 224, 240, 0.5) 100%);
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.7));
+            font-size: 0.95rem;
+            animation: trailTwinkle 1.1s ease-in-out infinite alternate;
+        }
+
+        .unicorn-character {
+            font-size: 2.85rem;
+            line-height: 1;
+            display: inline-block;
+            filter: drop-shadow(0 0 14px rgba(255, 133, 193, 0.95));
+            animation: unicornGallop 0.65s ease-in-out infinite;
+        }
+
+        @keyframes unicornCross {
+            0% {
+                transform: translateX(-180px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 220px));
+            }
+        }
+
+        @keyframes unicornGallop {
+            0%, 100% {
+                transform: scaleX(-1) translateY(0px) rotate(-4deg);
+            }
+            50% {
+                transform: scaleX(-1) translateY(-11px) rotate(6deg);
+            }
+        }
+
+        @keyframes trailTwinkle {
+            0% { opacity: 0.6; transform: scaleX(0.92); }
+            100% { opacity: 1; transform: scaleX(1.06); }
+        }
     </style>
 </head>
 <body class="w-screen h-screen overflow-hidden glow-bg select-none">
+
+    <!-- FALLING MAGICAL STARS & UNICORN PARADE OVERLAY -->
+    <div id="magic-fall-layer" aria-hidden="true"></div>
+    <div id="unicorn-parade" aria-hidden="true">
+        <div class="unicorn-runner">
+            <div class="unicorn-trail">
+                <span>✨</span><span>💖</span><span>⭐</span><span>🌈</span><span>✨</span>
+            </div>
+            <span class="unicorn-character">🦄</span>
+        </div>
+    </div>
 
     <!-- CLOSED ENVELOPE LOCK SCREEN (Black Background) -->
     <div id="envelope-screen">
@@ -1146,6 +1266,29 @@
 
             updateLockState();
             const ticker = setInterval(updateLockState, 500);
+        })();
+
+        // Falling stars, sparkles, hearts & mini-unicorns
+        (() => {
+            const layer = document.getElementById('magic-fall-layer');
+            if (!layer) return;
+            const icons = ['✨', '⭐', '💖', '🌟', '🌸', '🦄', '💫', '🎀', '✨', '⭐'];
+            const totalDrops = 28;
+            for (let i = 0; i < totalDrops; i++) {
+                const el = document.createElement('span');
+                el.className = 'magic-drop';
+                el.textContent = icons[i % icons.length];
+                const size = 0.85 + Math.random() * 1.1;
+                const duration = 6.5 + Math.random() * 7.5;
+                const delay = -(Math.random() * duration);
+                const sway = (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 34);
+                el.style.left = `${(Math.random() * 98).toFixed(2)}vw`;
+                el.style.fontSize = `${size.toFixed(2)}rem`;
+                el.style.animationDuration = `${duration.toFixed(2)}s`;
+                el.style.animationDelay = `${delay.toFixed(2)}s`;
+                el.style.setProperty('--sway', `${sway.toFixed(0)}px`);
+                layer.appendChild(el);
+            }
         })();
     </script>
 </body>
