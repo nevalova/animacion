@@ -153,9 +153,263 @@
         }
 
         #music-notice a { color: #fde047; text-decoration: underline; }
+
+        /* Envelope Lock Screen */
+        #envelope-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        #envelope-screen.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope-ambient {
+            position: absolute;
+            width: 340px;
+            height: 240px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.22) 0%, rgba(255, 165, 0, 0.06) 45%, rgba(0, 0, 0, 0) 75%);
+            filter: blur(22px);
+            pointer-events: none;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+
+        .envelope-btn {
+            position: relative;
+            width: min(320px, 84vw);
+            height: 210px;
+            perspective: 1100px;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            cursor: not-allowed;
+            outline: none;
+            animation: envelopeFloat 3.6s ease-in-out infinite;
+        }
+
+        .envelope-btn.is-unlocked {
+            cursor: pointer;
+        }
+
+        .envelope-btn.is-unlocked .envelope-body {
+            border-color: rgba(255, 215, 0, 0.85);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), 0 0 42px rgba(255, 215, 0, 0.38);
+        }
+
+        .envelope-btn.is-shaking {
+            animation: envelopeShake 0.45s ease-in-out;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            background: linear-gradient(155deg, #1b1624 0%, #0d0a13 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.48);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.92), 0 0 26px rgba(255, 215, 0, 0.16);
+            transform-style: preserve-3d;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+        }
+
+        .envelope-btn.is-unlocked:hover .envelope-body {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .envelope-letter {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 12px;
+            height: 175px;
+            border-radius: 10px;
+            background: linear-gradient(160deg, #fff8dc 0%, #fde68a 55%, #f59e0b 100%);
+            color: #2a1800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transform: translateY(0) scale(0.96);
+            opacity: 0;
+            z-index: 2;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.5s ease 0.2s;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            border-radius: 13px;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(20, 14, 30, 0.96) 52%);
+            clip-path: polygon(0 0, 50% 56%, 0 100%);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, rgba(255, 215, 0, 0.12) 0%, rgba(16, 11, 24, 0.97) 52%);
+            clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+        }
+
+        .envelope-bottom-fold {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #161120 0%, #241c33 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-top: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #241c33 0%, #140f1d 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            z-index: 4;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.42s;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+        }
+
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.28), rgba(255, 215, 0, 0.04));
+            clip-path: polygon(0 0, 100% 0, 50% 97%, 50% 100%, 0 3%);
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #fff1a8 0%, #ffd700 45%, #c98a00 100%);
+            color: #241200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 215, 0, 0.55);
+            z-index: 5;
+            transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        .envelope-btn.is-unlocked .envelope-seal {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 34px rgba(255, 215, 0, 0.95);
+        }
+
+        .envelope-btn.is-opening {
+            animation: none;
+            pointer-events: none;
+        }
+
+        .envelope-btn.is-opening .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-btn.is-opening .envelope-seal {
+            transform: translate(-50%, -50%) scale(1.35);
+            opacity: 0;
+        }
+
+        .envelope-btn.is-opening .envelope-letter {
+            transform: translateY(-96px) scale(1.03);
+            opacity: 1;
+        }
+
+        .envelope-countdown {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes envelopeShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px) rotate(-1.5deg); }
+            40% { transform: translateX(9px) rotate(1.5deg); }
+            60% { transform: translateX(-6px) rotate(-1deg); }
+            80% { transform: translateX(6px) rotate(1deg); }
+        }
     </style>
 </head>
 <body class="w-screen h-screen overflow-hidden glow-bg select-none">
+
+    <!-- CLOSED ENVELOPE LOCK SCREEN (Black Background) -->
+    <div id="envelope-screen">
+        <p class="font-love text-4xl md:text-5xl text-yellow-300 text-glow-gold mb-8">Para Valentina</p>
+
+        <div class="envelope-stage">
+            <div class="envelope-ambient" id="envelope-ambient"></div>
+            <button id="envelope-btn" class="envelope-btn" type="button" aria-label="Sobre cerrado">
+                <div class="envelope-body">
+                    <div class="envelope-letter">
+                        <span class="font-love text-3xl leading-none">Para Valentina</span>
+                        <span class="font-romantic text-lg mt-1">Tú puedes, eres grandiosa ✨</span>
+                    </div>
+                    <div class="envelope-pocket">
+                        <div class="envelope-bottom-fold"></div>
+                    </div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal" id="envelope-seal">
+                        <i id="envelope-seal-icon" class="fas fa-lock"></i>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center gap-2 max-w-sm">
+            <p id="envelope-status" class="text-sm text-yellow-200/85 font-light tracking-wide">
+                Este sobre aún está cerrado...
+            </p>
+            <div id="envelope-countdown" class="envelope-countdown text-2xl md:text-3xl font-semibold text-yellow-300 text-glow-gold px-5 py-2 rounded-full border border-yellow-400/30 bg-yellow-500/10">
+                --:--:--
+            </div>
+            <p id="envelope-hint" class="text-xs text-yellow-100/60 min-h-[1.25rem] mt-1 transition-opacity duration-300"></p>
+        </div>
+    </div>
 
     <!-- Spotify stays mounted below the galaxy, with the game-style masked embed. -->
     <div id="spotify-layer" aria-hidden="true" inert>
@@ -790,6 +1044,110 @@
             // Render
             renderer.render(scene, camera);
         }
+    </script>
+
+    <script>
+        (() => {
+            // ===== CONFIGURACIÓN DE APERTURA DEL SOBRE =====
+            // Modo prueba actual: 30 minutos desde ahora (19 dic 2026, 01:37 AM)
+            const UNLOCK_AT = '2026-12-19T01:37:00-06:00';
+            // Para Navidad (25 de diciembre 2026 a medianoche), cambia la línea de arriba por:
+            // const UNLOCK_AT = '2026-12-25T00:00:00-06:00';
+
+            const unlockTime = new Date(UNLOCK_AT).getTime();
+            const screenEl = document.getElementById('envelope-screen');
+            const btnEl = document.getElementById('envelope-btn');
+            const sealIconEl = document.getElementById('envelope-seal-icon');
+            const statusEl = document.getElementById('envelope-status');
+            const countdownEl = document.getElementById('envelope-countdown');
+            const hintEl = document.getElementById('envelope-hint');
+            const ambientEl = document.getElementById('envelope-ambient');
+
+            let isUnlocked = false;
+            let isOpening = false;
+            let shakeTimer;
+            let hintTimer;
+
+            function pad(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function formatRemaining(ms) {
+                const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                if (days > 0) {
+                    return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+                }
+                return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            }
+
+            function updateLockState() {
+                if (isOpening) return;
+                const remaining = unlockTime - Date.now();
+                if (remaining <= 0) {
+                    if (!isUnlocked) {
+                        isUnlocked = true;
+                        btnEl.classList.add('is-unlocked');
+                        btnEl.setAttribute('aria-label', 'Abrir sobre');
+                        sealIconEl.className = 'fas fa-envelope-open';
+                        statusEl.textContent = '✨ ¡Ya puedes abrir tu sobre! ✨';
+                        countdownEl.textContent = 'Toca para abrir';
+                        hintEl.textContent = '';
+                    }
+                    return;
+                }
+
+                isUnlocked = false;
+                btnEl.classList.remove('is-unlocked');
+                btnEl.setAttribute('aria-label', 'Sobre cerrado hasta la fecha de apertura');
+                sealIconEl.className = 'fas fa-lock';
+                statusEl.textContent = 'Podrás abrir este sobre en:';
+                countdownEl.textContent = formatRemaining(remaining);
+            }
+
+            btnEl.addEventListener('click', () => {
+                if (isOpening) return;
+
+                if (Date.now() < unlockTime) {
+                    btnEl.classList.remove('is-shaking');
+                    void btnEl.offsetWidth;
+                    btnEl.classList.add('is-shaking');
+                    clearTimeout(shakeTimer);
+                    shakeTimer = setTimeout(() => btnEl.classList.remove('is-shaking'), 500);
+
+                    hintEl.textContent = '🔒 Aún no es momento... Espera a que llegue la hora.';
+                    clearTimeout(hintTimer);
+                    hintTimer = setTimeout(() => {
+                        if (!isUnlocked) hintEl.textContent = '';
+                    }, 3000);
+                    return;
+                }
+
+                // Abrir sobre con animación y pasar a la pantalla actual
+                isOpening = true;
+                clearInterval(ticker);
+                btnEl.classList.add('is-opening');
+                statusEl.textContent = 'Abriendo tu sorpresa... ✨';
+                countdownEl.style.opacity = '0';
+                hintEl.textContent = '';
+                ambientEl.style.transform = 'scale(1.8)';
+                ambientEl.style.opacity = '0.9';
+
+                setTimeout(() => {
+                    screenEl.classList.add('is-hidden');
+                }, 1150);
+
+                setTimeout(() => {
+                    screenEl.style.display = 'none';
+                }, 2100);
+            });
+
+            updateLockState();
+            const ticker = setInterval(updateLockState, 500);
+        })();
     </script>
 </body>
 </html>
