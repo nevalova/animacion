@@ -185,20 +185,20 @@
 
         .envelope-ambient {
             position: absolute;
-            width: 340px;
-            height: 240px;
+            width: 390px;
+            height: 260px;
             border-radius: 9999px;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.22) 0%, rgba(255, 165, 0, 0.06) 45%, rgba(0, 0, 0, 0) 75%);
-            filter: blur(22px);
+            background: radial-gradient(circle, rgba(255, 224, 150, 0.24) 0%, rgba(255, 196, 80, 0.08) 48%, rgba(0, 0, 0, 0) 76%);
+            filter: blur(26px);
             pointer-events: none;
             transition: transform 0.8s ease, opacity 0.8s ease;
         }
 
         .envelope-btn {
             position: relative;
-            width: min(320px, 84vw);
-            height: 210px;
-            perspective: 1100px;
+            width: min(350px, 86vw);
+            height: 226px;
+            perspective: 1200px;
             background: transparent;
             border: 0;
             padding: 0;
@@ -212,8 +212,7 @@
         }
 
         .envelope-btn.is-unlocked .envelope-body {
-            border-color: rgba(255, 215, 0, 0.85);
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), 0 0 42px rgba(255, 215, 0, 0.38);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 44px rgba(255, 224, 130, 0.34);
         }
 
         .envelope-btn.is-shaking {
@@ -224,70 +223,54 @@
             position: relative;
             width: 100%;
             height: 100%;
-            border-radius: 14px;
-            background: linear-gradient(155deg, #1b1624 0%, #0d0a13 100%);
-            border: 1.5px solid rgba(255, 215, 0, 0.48);
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.92), 0 0 26px rgba(255, 215, 0, 0.16);
+            border-radius: 5px;
+            background: linear-gradient(180deg, #cbb590 0%, #dfcda9 100%);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.92), 0 0 24px rgba(255, 224, 150, 0.14);
             transform-style: preserve-3d;
-            transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
         }
 
         .envelope-btn.is-unlocked:hover .envelope-body {
-            transform: translateY(-4px) scale(1.02);
+            transform: translateY(-5px) scale(1.02);
         }
 
         .envelope-letter {
             position: absolute;
-            left: 14px;
-            right: 14px;
-            bottom: 12px;
-            height: 175px;
-            border-radius: 10px;
-            background: linear-gradient(160deg, #fff8dc 0%, #fde68a 55%, #f59e0b 100%);
-            color: #2a1800;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            height: 188px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #fffdf8 0%, #fbf3e1 100%);
+            border: 1px solid #d8b96e;
+            outline: 1px solid rgba(216, 185, 110, 0.35);
+            outline-offset: -7px;
+            color: #4a3210;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            padding: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
             transform: translateY(0) scale(0.96);
             opacity: 0;
             z-index: 2;
-            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.5s ease 0.2s;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.45s ease 0.2s;
         }
 
         .envelope-pocket {
             position: absolute;
             inset: 0;
-            border-radius: 13px;
+            border-radius: 5px;
             overflow: hidden;
             z-index: 3;
             pointer-events: none;
         }
 
-        .envelope-pocket::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(20, 14, 30, 0.96) 52%);
-            clip-path: polygon(0 0, 50% 56%, 0 100%);
-        }
-
-        .envelope-pocket::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(225deg, rgba(255, 215, 0, 0.12) 0%, rgba(16, 11, 24, 0.97) 52%);
-            clip-path: polygon(100% 0, 50% 56%, 100% 100%);
-        }
-
-        .envelope-bottom-fold {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, #161120 0%, #241c33 100%);
-            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-            border-top: 1px solid rgba(255, 215, 0, 0.25);
+        .envelope-pocket svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .envelope-flap {
@@ -295,45 +278,43 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 58%;
-            background: linear-gradient(180deg, #241c33 0%, #140f1d 100%);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            height: 62%;
             transform-origin: top center;
             transform: rotateX(0deg);
             z-index: 4;
+            pointer-events: none;
             transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.42s;
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 8px 10px rgba(45, 28, 8, 0.28));
         }
 
-        .envelope-flap::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(255, 215, 0, 0.28), rgba(255, 215, 0, 0.04));
-            clip-path: polygon(0 0, 100% 0, 50% 97%, 50% 100%, 0 3%);
+        .envelope-flap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .envelope-seal {
             position: absolute;
-            top: 52%;
+            top: 56%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 54px;
-            height: 54px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 30% 30%, #fff1a8 0%, #ffd700 45%, #c98a00 100%);
-            color: #241200;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #d93b48 0%, #a91b27 55%, #6e0d16 100%);
+            color: #ffe699;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.15rem;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 215, 0, 0.55);
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 224, 140, 0.32);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42), inset 0 0 0 4px rgba(120, 12, 22, 0.55), inset 0 2px 5px rgba(255, 210, 210, 0.3);
             z-index: 5;
             transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease;
         }
 
         .envelope-btn.is-unlocked .envelope-seal {
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 34px rgba(255, 215, 0, 0.95);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 215, 0, 0.7), inset 0 0 0 4px rgba(120, 12, 22, 0.55), inset 0 2px 5px rgba(255, 210, 210, 0.35);
         }
 
         .envelope-btn.is-opening {
@@ -344,15 +325,16 @@
         .envelope-btn.is-opening .envelope-flap {
             transform: rotateX(180deg);
             z-index: 1;
+            filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.2));
         }
 
         .envelope-btn.is-opening .envelope-seal {
-            transform: translate(-50%, -50%) scale(1.35);
+            transform: translate(-50%, -50%) scale(1.3);
             opacity: 0;
         }
 
         .envelope-btn.is-opening .envelope-letter {
-            transform: translateY(-96px) scale(1.03);
+            transform: translateY(-108px) scale(1.03);
             opacity: 1;
         }
 
@@ -390,9 +372,45 @@
                         <span class="font-romantic text-lg mt-1">Tú puedes, eres grandiosa ✨</span>
                     </div>
                     <div class="envelope-pocket">
-                        <div class="envelope-bottom-fold"></div>
+                        <svg viewBox="0 0 350 226" preserveAspectRatio="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="env-left" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f3e7cf"/>
+                                    <stop offset="100%" stop-color="#e3d0ae"/>
+                                </linearGradient>
+                                <linearGradient id="env-right" x1="1" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#efe1c5"/>
+                                    <stop offset="100%" stop-color="#dec9a4"/>
+                                </linearGradient>
+                                <linearGradient id="env-bottom" x1="0.5" y1="0" x2="0.5" y2="1">
+                                    <stop offset="0%" stop-color="#f9f1e1"/>
+                                    <stop offset="100%" stop-color="#ead9b9"/>
+                                </linearGradient>
+                                <filter id="bottom-shadow" x="-10%" y="-20%" width="120%" height="140%">
+                                    <feDropShadow dx="0" dy="-3" stdDeviation="3" flood-color="#5a3f1a" flood-opacity="0.18"/>
+                                </filter>
+                            </defs>
+                            <!-- Left & Right Triangular Folds -->
+                            <polygon points="0,0 175,118 0,226" fill="url(#env-left)" stroke="#cbb48c" stroke-width="1"/>
+                            <polygon points="350,0 175,118 350,226" fill="url(#env-right)" stroke="#cbb48c" stroke-width="1"/>
+                            <!-- Bottom Envelope Fold -->
+                            <path d="M 0,226 L 154,108 Q 175,94 196,108 L 350,226 Z" fill="url(#env-bottom)" stroke="#cbb48c" stroke-width="1.2" filter="url(#bottom-shadow)"/>
+                            <!-- Crisp outer paper border -->
+                            <rect x="0.75" y="0.75" width="348.5" height="224.5" rx="4" fill="none" stroke="#d9c49d" stroke-width="1.5"/>
+                        </svg>
                     </div>
-                    <div class="envelope-flap"></div>
+                    <div class="envelope-flap">
+                        <svg viewBox="0 0 350 140" preserveAspectRatio="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="env-flap-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+                                    <stop offset="0%" stop-color="#fffaf0"/>
+                                    <stop offset="65%" stop-color="#f5e9d2"/>
+                                    <stop offset="100%" stop-color="#ebd9b8"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 1,0 L 349,0 L 188,127 Q 175,137 162,127 Z" fill="url(#env-flap-grad)" stroke="#cbb48c" stroke-width="1.4"/>
+                        </svg>
+                    </div>
                     <div class="envelope-seal" id="envelope-seal">
                         <i id="envelope-seal-icon" class="fas fa-lock"></i>
                     </div>
