@@ -969,16 +969,125 @@
             return new THREE.CanvasTexture(canvas);
         }
 
+        function createLilyTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            // Soft pink glow behind the lily
+            const aura = ctx.createRadialGradient(128, 128, 10, 128, 128, 122);
+            aura.addColorStop(0, 'rgba(255, 182, 225, 0.55)');
+            aura.addColorStop(0.55, 'rgba(255, 105, 180, 0.2)');
+            aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = aura;
+            ctx.fillRect(0, 0, 256, 256);
+
+            ctx.translate(128, 128);
+
+            function drawPetal(angle, scaleLen, isFront) {
+                ctx.save();
+                ctx.rotate(angle);
+                const len = 104 * scaleLen;
+                const wid = isFront ? 32 : 28;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-wid, -len * 0.28, -wid * 0.9, -len * 0.78, 0, -len);
+                ctx.bezierCurveTo(wid * 0.9, -len * 0.78, wid, -len * 0.28, 0, 0);
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(0, 0, 0, -len);
+                grad.addColorStop(0, '#c81d77');
+                grad.addColorStop(0.28, '#ff5ca8');
+                grad.addColorStop(0.72, '#ffc2e2');
+                grad.addColorStop(1, '#fff5fa');
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 240, 248, 0.85)';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                // Delicate center vein
+                ctx.beginPath();
+                ctx.moveTo(0, -8);
+                ctx.lineTo(0, -len * 0.85);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+
+                // Classic stargazer lily freckles near throat
+                ctx.fillStyle = '#9d174d';
+                const dots = [
+                    [-7, -26], [8, -30], [-4, -40], [5, -44], [-10, -36], [10, -40], [0, -34]
+                ];
+                dots.forEach(([dx, dy]) => {
+                    ctx.beginPath();
+                    ctx.arc(dx, dy, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.restore();
+            }
+
+            // Back 3 petals
+            for (let i = 0; i < 3; i++) {
+                drawPetal((i * Math.PI * 2) / 3 + Math.PI / 3, 0.96, false);
+            }
+            // Front 3 petals
+            for (let i = 0; i < 3; i++) {
+                drawPetal((i * Math.PI * 2) / 3, 1.0, true);
+            }
+
+            // Fresh light-green lily throat
+            const throat = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+            throat.addColorStop(0, '#f7fee7');
+            throat.addColorStop(0.6, '#bef264');
+            throat.addColorStop(1, 'rgba(190, 242, 100, 0)');
+            ctx.fillStyle = throat;
+            ctx.beginPath();
+            ctx.arc(0, 0, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 6 graceful lily stamens with golden pollen tips
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI * 2) / 6 + 0.25;
+                const ex = Math.cos(a) * 44;
+                const ey = Math.sin(a) * 44;
+                const cx = Math.cos(a - 0.2) * 24;
+                const cy = Math.sin(a - 0.2) * 24;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(cx, cy, ex, ey);
+                ctx.strokeStyle = '#fff5f8';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(ex, ey);
+                ctx.rotate(a + Math.PI / 2);
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 5.5, 2.8, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
         function createSunflowerOrbiters() {
             flowersGroup = new THREE.Group();
+            const lilyTex = createLilyTexture();
             const unicornTex = createMagicalCharmTexture('🦄', 'rgba(255, 182, 230, 0.55)');
             const heartTex = createMagicalCharmTexture('💖', 'rgba(255, 105, 180, 0.5)');
-            const bowTex = createMagicalCharmTexture('🎀', 'rgba(244, 114, 182, 0.45)');
-            const blossomTex = createMagicalCharmTexture('🌸', 'rgba(251, 207, 232, 0.48)');
 
             const charmTextures = [
-                unicornTex, unicornTex, unicornTex, unicornTex,
-                heartTex, bowTex, blossomTex
+                lilyTex, lilyTex, lilyTex,
+                unicornTex, unicornTex,
+                heartTex
             ];
 
             const count = 48;
@@ -1001,8 +1110,9 @@
                     Math.sin(angle) * radius
                 );
 
+                const isLily = tex === lilyTex;
                 const isUnicorn = tex === unicornTex;
-                const scale = isUnicorn ? (2.6 + Math.random() * 1.4) : (1.9 + Math.random() * 1.0);
+                const scale = isLily ? (2.6 + Math.random() * 1.3) : (isUnicorn ? (2.5 + Math.random() * 1.2) : (1.8 + Math.random() * 0.9));
                 sprite.scale.set(scale, scale, 1);
 
                 sprite.userData = {
