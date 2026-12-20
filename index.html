@@ -1245,10 +1245,8 @@
     <script>
         (() => {
             // ===== CONFIGURACIÓN DE APERTURA DEL SOBRE =====
-            // Modo prueba actual: 30 minutos desde ahora (19 dic 2026, 01:37 AM)
-            const UNLOCK_AT = '2026-12-19T01:37:00-06:00';
-            // Para Navidad (25 de diciembre 2026 a medianoche), cambia la línea de arriba por:
-            // const UNLOCK_AT = '2026-12-25T00:00:00-06:00';
+            // Apertura programada: primer minuto del 25 de diciembre de 2026 (00:00 hora México)
+            const UNLOCK_AT = '2026-12-25T00:00:00-06:00';
 
             const unlockTime = new Date(UNLOCK_AT).getTime();
             const screenEl = document.getElementById('envelope-screen');
