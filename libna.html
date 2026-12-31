@@ -678,16 +678,21 @@
 
         // Motivational Messages to orbit in 3D Galaxy
         const loveMessages = [
-            "Tú puedes con todo\nEres más fuerte\nde lo que imaginas 🌹✨",
-            "Cree en ti misma\nTu luz es única\ny nadie puede apagarla 💖",
-            "Eres grandiosa, Libna\nNunca dudes\nde tu enorme valor 🌹",
-            "Cada paso cuenta\nSigue soñando en grande\nEl mundo te espera ✨",
-            "Brilla sin miedo\nSer tú misma\nes tu mayor superpoder 🎀",
-            "Los retos te hacen\nmás sabia, más fuerte\ny más imparable 💕",
-            "Confía en tu camino\nLo mejor de tu historia\napenas comienza 💫",
-            "Tienes magia en ti\nNunca te rindas\nSigue adelante siempre 🌹🌈",
-            "Aprende, crece y sueña\nNo hay límite para\nlo que puedes lograr ⭐",
-            "Orgullosa de quien eres\nValiente, capaz\ny extraordinaria 💖"
+            "Recuerde que después de\ncada día difícil siempre llega\nuna nueva oportunidad 🌹",
+            "Usted merece todo lo bonito\nque la vida tiene preparado 💖",
+            "Nunca dude de su capacidad,\ntiene un corazón lleno\nde fortaleza ✨",
+            "Que ningún obstáculo le quite\nlas ganas de seguir adelante 🌹",
+            "Siempre habrá motivos para\nsonreír, incluso en los días\ncomplicados 💕",
+            "No olvide lo valiosa y especial\nque es como persona 💖",
+            "Cada esfuerzo que hace\nalgún día tendrá una\nhermosa recompensa ⭐",
+            "Siga adelante, porque todavía\nle esperan muchas cosas\nbonitas 💫",
+            "Nunca pierda esa fuerza\nque la caracteriza 🌹",
+            "Que sus sueños sean más\ngrandes que cualquier miedo ✨",
+            "Los días difíciles también\nforman parte de las historias\nmás bonitas 💖",
+            "Dese tiempo para usted,\ntambién merece descansar\ny ser feliz 🌹",
+            "Nunca piense que es tarde\npara comenzar algo nuevo 🌟",
+            "Recuerde que usted puede con\nmucho más de lo que imagina.\n¡Nunca se rinda! 💖",
+            { text: "Pero obvio y razonamiento del\nser humano quítale los números", tiny: true }
         ];
 
         // Initialize Application
@@ -1070,24 +1075,30 @@
             galaxyGroup.add(flowersGroup);
         }
 
-        function createTextSprite(text) {
+        function createTextSprite(item) {
+            const isObj = typeof item === 'object' && item !== null;
+            const text = isObj ? item.text : String(item);
+            const isTiny = isObj && !!item.tiny;
+
             const canvas = document.createElement('canvas');
             canvas.width = 768;
             canvas.height = 360;
             const ctx = canvas.getContext('2d');
 
-            ctx.font = 'Bold 44px "Dancing Script", "Great Vibes", cursive';
+            ctx.font = isTiny
+                ? 'Bold 24px "Montserrat", sans-serif'
+                : 'Bold 44px "Dancing Script", "Great Vibes", cursive';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
             // Deep plum outline plus dreamy pink glow for readability over the galaxy.
-            ctx.lineWidth = 7;
+            ctx.lineWidth = isTiny ? 4 : 7;
             ctx.strokeStyle = 'rgba(60, 8, 45, 0.95)';
             ctx.shadowColor = '#FF69B4';
-            ctx.shadowBlur = 26;
+            ctx.shadowBlur = isTiny ? 14 : 26;
             ctx.fillStyle = '#FFF5FA';
             const lines = text.split('\n');
-            const lineHeight = 56;
+            const lineHeight = isTiny ? 32 : 56;
             const startY = (canvas.height - ((lines.length - 1) * lineHeight)) / 2;
             lines.forEach((line, index) => {
                 const y = startY + (index * lineHeight);
@@ -1103,7 +1114,11 @@
             });
 
             const sprite = new THREE.Sprite(spriteMaterial);
-            sprite.scale.set(11, 5.2, 1);
+            if (isTiny) {
+                sprite.scale.set(5.2, 2.45, 1);
+            } else {
+                sprite.scale.set(11, 5.2, 1);
+            }
             return sprite;
         }
 
@@ -1112,7 +1127,7 @@
 
             loveMessages.forEach((msg, idx) => {
                 const sprite = createTextSprite(msg);
-                const radius = 10 + (idx * 2.5);
+                const radius = 9 + (idx * 1.8);
                 const angle = (idx / loveMessages.length) * Math.PI * 2;
                 const height = (Math.random() - 0.5) * 5;
 
